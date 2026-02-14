@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap');
+
+        body {
+            margin: 0; padding: 0;
+            display: flex; justify-content: center; align-items: center;
+            min-height: 100vh; background: linear-gradient(135deg, #ffe9f3 0%, #ffc1d6 100%);
+            font-family: 'Quicksand', sans-serif; text-align: center; overflow-x: hidden;
+        }
+
+        #main-card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px 20px; border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(255, 105, 180, 0.2);
+            width: 90%; max-width: 500px;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #d81b60; font-size: 2.5rem; margin-bottom: 30px;
+        }
+
+        .btn-container {
+            display: flex; justify-content: center; align-items: center;
+            gap: 20px; height: 300px; position: relative;
+        }
+
+        /* MASSIVE HEART BUTTON (INCREASED SIZE) */
+        #yes-btn {
+            background-color: #ff0033; color: white; border: none;
+            width: 260px; height: 260px; 
+            font-size: 3rem; font-weight: bold;
+            cursor: pointer; transition: transform 0.3s, background-color 0.3s;
+            clip-path: path("M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z");
+            box-shadow: 0 15px 30px rgba(255, 0, 51, 0.4);
+            display: flex; align-items: center; justify-content: center;
+            padding-bottom: 25px;
+            z-index: 5;
+            transform: scale(1.1);
+            view-transition-name: heart;
+        }
+
+        #yes-btn:hover { transform: scale(1.25); background-color: #e6002e; }
+
+        #no-btn {
+            background-color: white; color: #d81b60;
+            border: 2px solid #d81b60; padding: 12px 25px;
+            font-size: 1.1rem; border-radius: 30px;
+            cursor: pointer; transition: all 0.2s ease;
+            z-index: 10;
+        }
+
+        .hidden { display: none !important; }
+
+        /* SUCCESS PAGE - SIDE BY SIDE LAYOUT */
+        .success-page {
+            width: 95%; max-width: 1200px; animation: fadeIn 1s ease-in;
+            display: flex; flex-direction: column; align-items: center;
+        }
+
+        .content-row {
+            display: flex; align-items: center; justify-content: center;
+            gap: 30px; flex-wrap: wrap; margin-top: 20px;
+        }
+
+        .content-row img {
+            width: 280px; height: auto; border-radius: 15px; 
+            border: 10px solid white;
+            box-shadow: 0 15px 25px rgba(0,0,0,0.2);
+        }
+
+        .romantic-text {
+            flex: 1; min-width: 300px; max-width: 450px;
+            font-family: 'Dancing Script', cursive; font-size: 2rem;
+            line-height: 1.6; color: #880e4f; padding: 30px;
+            background: rgba(255, 255, 255, 0.5); border-radius: 25px;
+            animation: dance 4s ease-in-out infinite;
+        }
+
+        #back-btn {
+            background: #d81b60; color: white; border: none;
+            padding: 12px 30px; border-radius: 30px; cursor: pointer;
+            font-family: 'Quicksand', sans-serif; font-weight: 600;
+            margin-top: 40px; box-shadow: 0 5px 15px rgba(216, 27, 96, 0.3);
+        }
+
+        @keyframes dance {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-10px) rotate(1deg); }
+            75% { transform: translateY(-10px) rotate(-1deg); }
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        @media (max-width: 768px) {
+            .content-row { flex-direction: column; }
+            .content-row img { width: 85%; max-width: 300px; }
+            .romantic-text { font-size: 1.5rem; width: 85%; }
+            #yes-btn { width: 220px; height: 220px; font-size: 2.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="main-card">
+        <h1>Anjal, will you be my valentine for life?</h1>
+        <div class="btn-container">
+            <button id="yes-btn" onclick="celebrate()">Yes</button>
+            <button id="no-btn" onmouseover="moveNoButton()" onclick="moveNoButton()">No</button>
+        </div>
+    </div>
+
+    <div id="success-section" class="hidden success-page">
+        <div class="content-row">
+            <img src="https://i.ibb.co/bg2mRpCr/1000084244.jpg" alt="Our Walk">
+            
+            <div class="romantic-text">
+                "My dearest Anjal, every step I take feels like a dream because you're right there holding my hand. This walk with you is my favorite place to be. You are the lady of my life, my eternal light, and I feel truly blessed to walk beside you through this life and into the next. Forever yours."
+            </div>
+            
+            <img src="https://i.ibb.co/VpYSdTGs/1000030995.jpg" alt="Our Forever">
+        </div>
+        
+        <button id="back-btn" onclick="goBack()">← Go Back</button>
+    </div>
+
+    <script>
+        function moveNoButton() {
+            const btn = document.getElementById('no-btn');
+            const x = Math.random() * (window.innerWidth - 150);
+            const y = Math.random() * (window.innerHeight - 100);
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        function celebrate() {
+            document.getElementById('main-card').classList.add('hidden');
+            document.getElementById('success-section').classList.remove('hidden');
+            document.body.style.background = "#ffdfea";
+            document.getElementById('no-btn').style.display = "none";
+            window.scrollTo(0,0);
+        }
+
+        function goBack() {
+            document.getElementById('main-card').classList.remove('hidden');
+            document.getElementById('success-section').classList.add('hidden');
+            document.getElementById('no-btn').style.display = "block";
+            document.getElementById('no-btn').style.position = "static";
+            document.body.style.background = "linear-gradient(135deg, #ffe9f3 0%, #ffc1d6 100%)";
+        }
+    </script>
+</body>
+</html>
